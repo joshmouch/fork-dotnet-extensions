@@ -39,7 +39,7 @@ jobs:
     # Only run on a schedule for the canonical (non-fork) repository; allow manual
     # dispatch anywhere (e.g. for testing in a fork).
     if: ${{ !github.event.repository.fork || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     outputs:
       targets: ${{ steps.discover.outputs.targets }}
       count: ${{ steps.discover.outputs.count }}

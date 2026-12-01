@@ -154,7 +154,7 @@ jobs:
       - pat_pool
       - pre_activation
     if: needs.pre_activation.outputs.activated == 'true'
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     permissions:
       actions: read
       contents: read
@@ -514,7 +514,7 @@ jobs:
       - activation
       - pat_pool
     if: needs.activation.outputs.daily_ai_credits_exceeded != 'true'
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     environment: copilot-pat-pool
     permissions:
       actions: read
@@ -1292,7 +1292,7 @@ jobs:
     if: >
       always() && (needs.agent.result != 'skipped' || needs.activation.outputs.lockdown_check_failed == 'true' ||
       needs.activation.outputs.stale_lock_file_failed == 'true' || needs.activation.outputs.daily_ai_credits_exceeded == 'true')
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     environment: copilot-pat-pool
     permissions:
       contents: write
@@ -1550,7 +1550,7 @@ jobs:
       - agent
       - pat_pool
     if: always() && needs.agent.result != 'skipped'
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     environment: copilot-pat-pool
     permissions:
       contents: read
@@ -1793,7 +1793,7 @@ jobs:
 
   pat_pool:
     needs: pre_activation
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     environment: copilot-pat-pool
     outputs:
       pat_number: ${{ steps.select-pat-number.outputs.copilot_pat_number }}
@@ -1869,7 +1869,7 @@ jobs:
         shell: bash
 
   pre_activation:
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     environment: copilot-pat-pool
     env:
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
@@ -1912,7 +1912,7 @@ jobs:
       - agent
       - detection
     if: (!cancelled()) && needs.agent.result != 'skipped' && needs.detection.result == 'success'
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     environment: copilot-pat-pool
     permissions:
       contents: write
